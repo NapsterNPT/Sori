@@ -3,9 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://clk31j5kx30b4" path="res://assets/character/sori.png" id="1_cn6ba"]
 [ext_resource type="Script" uid="uid://eqjyqsej2r02" path="res://scripts/sori.gd" id="2_07ho4"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t2tge"]
-radius = 5.0000052
-height = 12.666667
+[sub_resource type="CircleShape2D" id="CircleShape2D_sugp2"]
+radius = 5.011099
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(10, 8)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=918358845]
 scale = Vector2(3, 3)
@@ -16,5 +18,8 @@ texture_filter = 1
 texture = ExtResource("1_cn6ba")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1570827928]
-position = Vector2(0, 1.6666667)
-shape = SubResource("CapsuleShape2D_t2tge")
+shape = SubResource("CircleShape2D_sugp2")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=835553811]
+position = Vector2(1.5894572e-07, 4)
+shape = SubResource("RectangleShape2D_jyhfs")

@@ -1,27 +1,60 @@
 extends CharacterBody2D
 
-const SPEED = 400.0
-const JUMP_VELOCITY = -900.0
+const SPEED: float = 400.0
+const ACCELERATION: float = 3200.0
+const DECELERATION: float = 4000.0
+
+const JUMP_VELOCITY: float = -900.0
+const FALL_GRAVITY_MULTIPLIER: float = 1.6
+const MAX_FALL_SPEED: float = 1600.0
+const COYOTE_TIME: float = 0.1
+const JUMP_BUFFER_TIME: float = 0.12
+
+var coyote_timer: float = 0.0
+var jump_buffer_timer: float = 0.0
+var facing: float = 1.0
+
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-
-	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("left", "right")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, 24)
-
+	apply_gravity(delta)
+	handle_jump(delta)
+	handle_horizontal(delta)
 	move_and_slide()
-	
-	var isLeft = velocity.x < 0
-	sprite_2d.flip_h = isLeft
+	update_sprite()
+
+func apply_gravity(delta: float) -> void:
+	if is_on_floor():
+		return
+	var gravity := get_gravity().y
+	if velocity.y >= 0.0:
+		gravity *= FALL_GRAVITY_MULTIPLIER
+	velocity.y = minf(velocity.y + gravity * delta, MAX_FALL_SPEED)
+
+func handle_jump(delta: float) -> void:
+	if is_on_floor():
+		coyote_timer = COYOTE_TIME
+	else:
+		coyote_timer = maxf(coyote_timer - delta, 0.0)
+
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer_timer = JUMP_BUFFER_TIME
+	else:
+		jump_buffer_timer = maxf(jump_buffer_timer - delta, 0.0)
+
+	if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
+		velocity.y = JUMP_VELOCITY
+		jump_buffer_timer = 0.0
+		coyote_timer = 0.0
+
+func handle_horizontal(delta: float) -> void:
+	var direction := Input.get_axis("left", "right")
+	var target_speed := direction * SPEED
+	var accel := DECELERATION if is_zero_approx(direction) else ACCELERATION
+	velocity.x = move_toward(velocity.x, target_speed, accel * delta)
+
+	if not is_zero_approx(direction):
+		facing = signf(direction)
+
+func update_sprite() -> void:
+	sprite_2d.flip_h = facing < 0.0
