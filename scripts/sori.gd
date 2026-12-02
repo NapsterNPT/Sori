@@ -13,6 +13,16 @@ const JUMP_BUFFER_TIME: float = 0.12
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
 
+func _ready() -> void:
+	set_life_visual(4)
+
+func set_life_visual(lives: int) -> void:
+	if lives > 0:
+		$AnimatedSprite2D.play(str(lives))
+	for child in get_children():
+		if child is CollisionShape2D:
+			child.disabled = (child.name != str(lives))
+
 func _physics_process(delta: float) -> void:
 	apply_gravity(delta)
 	handle_jump(delta)
