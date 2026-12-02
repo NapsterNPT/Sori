@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ck6t6un7y5sdq"
-path="res://.godot/imported/terrain.png-583e20600b7d72da2ea75248c8392bed.ctex"
+path="res://.godot/imported/terrain_dark.png-bc8644d239abe31cc7d769ae49200c52.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/terrain/terrain.png"
-dest_files=["res://.godot/imported/terrain.png-583e20600b7d72da2ea75248c8392bed.ctex"]
+source_file="res://assets/terrain/terrain_dark.png"
+dest_files=["res://.godot/imported/terrain_dark.png-bc8644d239abe31cc7d769ae49200c52.ctex"]
 
 [params]
 

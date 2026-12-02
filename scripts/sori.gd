@@ -12,16 +12,12 @@ const JUMP_BUFFER_TIME: float = 0.12
 
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
-var facing: float = 1.0
-
-@onready var sprite_2d: Sprite2D = $Sprite2D
 
 func _physics_process(delta: float) -> void:
 	apply_gravity(delta)
 	handle_jump(delta)
 	handle_horizontal(delta)
 	move_and_slide()
-	update_sprite()
 
 func apply_gravity(delta: float) -> void:
 	if is_on_floor():
@@ -52,9 +48,3 @@ func handle_horizontal(delta: float) -> void:
 	var target_speed := direction * SPEED
 	var accel := DECELERATION if is_zero_approx(direction) else ACCELERATION
 	velocity.x = move_toward(velocity.x, target_speed, accel * delta)
-
-	if not is_zero_approx(direction):
-		facing = signf(direction)
-
-func update_sprite() -> void:
-	sprite_2d.flip_h = facing < 0.0
