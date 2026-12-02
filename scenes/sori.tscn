@@ -19,6 +19,26 @@ region = Rect2(16, 0, 16, 16)
 atlas = ExtResource("1_cn6ba")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_gfn5w"]
+atlas = ExtResource("1_cn6ba")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3hhr"]
+atlas = ExtResource("1_cn6ba")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojl77"]
+atlas = ExtResource("1_cn6ba")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61yio"]
+atlas = ExtResource("1_cn6ba")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7fwc"]
+atlas = ExtResource("1_cn6ba")
+region = Rect2(64, 16, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_t2tge"]
 animations = [{
 "frames": [{
@@ -52,6 +72,26 @@ animations = [{
 "loop": 1,
 "name": &"4",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gfn5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n3hhr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojl77")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61yio")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7fwc")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 5.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5m27c"]
@@ -66,6 +106,42 @@ radius = 6.036923
 [sub_resource type="CircleShape2D" id="CircleShape2D_07ho4"]
 radius = 5.0110984
 
+[sub_resource type="Animation" id="Animation_cn6ba"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_07ho4"]
+resource_name = "death"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_efq43"]
+_data = {
+&"RESET": SubResource("Animation_cn6ba"),
+&"death": SubResource("Animation_07ho4")
+}
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=918358845]
 scale = Vector2(3, 3)
 script = ExtResource("2_07ho4")
@@ -73,21 +149,28 @@ script = ExtResource("2_07ho4")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1304832828]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_t2tge")
-animation = &"4"
+animation = &"death"
 autoplay = "4"
 
 [node name="4" type="CollisionShape2D" parent="." unique_id=835553811]
+visible = false
 position = Vector2(1.5894572e-07, 0)
 shape = SubResource("CircleShape2D_5m27c")
 
 [node name="3" type="CollisionShape2D" parent="." unique_id=751914778]
+visible = false
 position = Vector2(3.1789145e-07, 0)
 shape = SubResource("CircleShape2D_efq43")
 
 [node name="2" type="CollisionShape2D" parent="." unique_id=1678830571]
+visible = false
 position = Vector2(4.7683716e-07, 0)
 shape = SubResource("CircleShape2D_cn6ba")
 
 [node name="1" type="CollisionShape2D" parent="." unique_id=260086002]
+visible = false
 position = Vector2(6.357829e-07, 0)
 shape = SubResource("CircleShape2D_07ho4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=570850183]
+libraries/ = SubResource("AnimationLibrary_efq43")
