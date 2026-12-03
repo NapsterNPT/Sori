@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://lsnr6h2h50dl"]
+
+[ext_resource type="Script" uid="uid://clgygr0rfqc5i" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://d2526prkg6pdt" path="res://assets/GUI/background.png" id="2_3d1i7"]
+[ext_resource type="FontFile" uid="uid://lu07kk876k8q" path="res://assets/font.tres" id="3_48ign"]
+[ext_resource type="StyleBox" uid="uid://mm7wo2wid7r3" path="res://assets/buttonStyles/NormalDark.tres" id="4_7nrmo"]
+[ext_resource type="StyleBox" uid="uid://xey12ylkynn7" path="res://assets/buttonStyles/HoverDark.tres" id="5_7nrmo"]
+
+[node name="MainMenu" type="Control" unique_id=827121441]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1796343469]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_3d1i7")
+stretch_mode = 6
+
+[node name="PanelContainer" type="VSplitContainer" parent="." unique_id=817747945]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = -610.0
+offset_bottom = -286.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offsets = PackedInt32Array(208)
+split_offset = 208
+
+[node name="Title" type="Label" parent="PanelContainer" unique_id=872338373]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_48ign")
+theme_override_font_sizes/font_size = 128
+text = "Sori"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Play" type="Button" parent="PanelContainer" unique_id=1669432939]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_48ign")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("4_7nrmo")
+theme_override_styles/hover = ExtResource("5_7nrmo")
+theme_override_styles/disabled = ExtResource("4_7nrmo")
+text = "Play"
+
+[node name="Quit" type="Button" parent="." unique_id=1187475756]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = -101.0
+offset_right = 138.0
+offset_bottom = -27.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_48ign")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("4_7nrmo")
+theme_override_styles/hover = ExtResource("5_7nrmo")
+theme_override_styles/disabled = ExtResource("4_7nrmo")
+text = "Quit"

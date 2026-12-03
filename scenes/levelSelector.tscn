@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://d70qo0y0m08h"]
+
+[ext_resource type="Script" uid="uid://dmbwnbemix7cf" path="res://scripts/level_selector.gd" id="1_selector"]
+[ext_resource type="Texture2D" uid="uid://d2526prkg6pdt" path="res://assets/GUI/background.png" id="2_pao5y"]
+[ext_resource type="FontFile" uid="uid://lu07kk876k8q" path="res://assets/font.tres" id="3_avmkr"]
+[ext_resource type="StyleBox" uid="uid://wbndaig7lehr" path="res://assets/buttonStyles/NormalLight.tres" id="4_bbb1a"]
+[ext_resource type="StyleBox" uid="uid://cxwqtjgqgso82" path="res://assets/buttonStyles/HoverLight.tres" id="5_awrm6"]
+[ext_resource type="StyleBox" uid="uid://mm7wo2wid7r3" path="res://assets/buttonStyles/NormalDark.tres" id="6_fpqc8"]
+[ext_resource type="StyleBox" uid="uid://xey12ylkynn7" path="res://assets/buttonStyles/HoverDark.tres" id="7_6ea27"]
+
+[node name="LevelSelector" type="Control" unique_id=1887837616]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_selector")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1810342258]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_pao5y")
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="." unique_id=414849438]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -533.0
+offset_top = -216.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+theme_override_fonts/font = ExtResource("3_avmkr")
+theme_override_font_sizes/font_size = 64
+text = "Level
+Selector"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level 1" type="Button" parent="." unique_id=1578969009]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -385.0
+offset_top = -62.5
+offset_right = -198.0
+offset_bottom = 62.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_avmkr")
+theme_override_styles/normal = ExtResource("4_bbb1a")
+theme_override_styles/hover = ExtResource("5_awrm6")
+theme_override_styles/disabled = ExtResource("4_bbb1a")
+text = "1"
+
+[node name="Level 2" type="Button" parent="." unique_id=1151203038]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -193.0
+offset_top = -62.5
+offset_right = -6.0
+offset_bottom = 62.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/normal = ExtResource("4_bbb1a")
+theme_override_styles/hover = ExtResource("5_awrm6")
+theme_override_styles/disabled = ExtResource("4_bbb1a")
+text = "2"
+
+[node name="Back" type="Button" parent="." unique_id=1158571618]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = -101.0
+offset_right = 142.0
+offset_bottom = -27.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_avmkr")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("6_fpqc8")
+theme_override_styles/hover = ExtResource("7_6ea27")
+theme_override_styles/disabled = ExtResource("6_fpqc8")
+text = "Back"

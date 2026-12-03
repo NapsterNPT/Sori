@@ -17,6 +17,8 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("switch"):
 		_swap()
+	elif event.is_action_pressed("ui_cancel"):
+		GameState.go_to_selector()
 
 func _swap() -> void:
 	if lives <= 0:

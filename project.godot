@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Sori"
-run/main_scene="uid://uvjlqvtxw2e1"
+run/main_scene="res://scenes/mainMenu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*res://scripts/game_state.gd"
 
 [display]
 
@@ -54,6 +58,7 @@ switch={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
 environment/defaults/default_clear_color=Color(0.11764706, 0.11764706, 0.11764706, 1)
