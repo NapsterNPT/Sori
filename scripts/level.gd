@@ -6,9 +6,10 @@ const BG_LIGHT := Color("f3f3f3")
 var lives: int = 4
 var dark_active: bool = true
 
-@onready var dark: TileMap = $Dark
-@onready var light: TileMap = $Light
+@onready var dark: TileMapLayer = $Dark
+@onready var light: TileMapLayer = $Light
 @onready var player = $CharacterBody2D
+@onready var hint_label: Label = $CanvasLayer/Label
 
 func _ready() -> void:
 	_set_active(dark_active)
@@ -17,8 +18,6 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("switch"):
 		_swap()
-	elif event.is_action_pressed("ui_cancel"):
-		GameState.go_to_selector()
 
 func _swap() -> void:
 	if lives <= 0:
@@ -35,8 +34,8 @@ func _swap() -> void:
 	player.request_eject()
 
 func _set_active(dark_on: bool) -> void:
-	dark.visible = dark_on
-	dark.set_layer_enabled(0, dark_on)
-	light.visible = not dark_on
-	light.set_layer_enabled(0, not dark_on)
+	dark.enabled = dark_on
+	light.enabled = not dark_on
 	RenderingServer.set_default_clear_color(BG_DARK if dark_on else BG_LIGHT)
+	if hint_label != null:
+		hint_label.add_theme_color_override("font_color", BG_LIGHT if dark_on else BG_DARK)

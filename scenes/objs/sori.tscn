@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://chdpie0g1l6r2"]
 
-[ext_resource type="Texture2D" uid="uid://clk31j5kx30b4" path="res://assets/character/sori.png" id="1_cn6ba"]
+[ext_resource type="Texture2D" uid="uid://clk31j5kx30b4" path="res://assets/obj/sori.png" id="1_cn6ba"]
 [ext_resource type="Script" uid="uid://eqjyqsej2r02" path="res://scripts/sori.gd" id="2_07ho4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5m27c"]

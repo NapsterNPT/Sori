@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clk31j5kx30b4"
-path="res://.godot/imported/sori.png-56697d492f27c70cedb4c7bdc0f2b383.ctex"
+uid="uid://nruimy0n7uxy"
+path="res://.godot/imported/goalFlagDark.png-6433fb3bb02ad25ffeab7379f5e391e4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/character/sori.png"
-dest_files=["res://.godot/imported/sori.png-56697d492f27c70cedb4c7bdc0f2b383.ctex"]
+source_file="res://assets/obj/goalFlagDark.png"
+dest_files=["res://.godot/imported/goalFlagDark.png-6433fb3bb02ad25ffeab7379f5e391e4.ctex"]
 
 [params]
 

@@ -2,9 +2,97 @@
 
 [ext_resource type="Script" uid="uid://clgygr0rfqc5i" path="res://scripts/main_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" uid="uid://d2526prkg6pdt" path="res://assets/GUI/background.png" id="2_3d1i7"]
-[ext_resource type="FontFile" uid="uid://lu07kk876k8q" path="res://assets/font.tres" id="3_48ign"]
+[ext_resource type="FontFile" uid="uid://ditm2fwj0biim" path="res://assets/Daydream.otf" id="3_7nrmo"]
 [ext_resource type="StyleBox" uid="uid://mm7wo2wid7r3" path="res://assets/buttonStyles/NormalDark.tres" id="4_7nrmo"]
 [ext_resource type="StyleBox" uid="uid://xey12ylkynn7" path="res://assets/buttonStyles/HoverDark.tres" id="5_7nrmo"]
+
+[sub_resource type="Curve" id="Curve_7nrmo"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.49999997, 0.99999994), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_cdknc"]
+curve = SubResource("Curve_7nrmo")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2c2ss"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(250, 100, 1)
+angle_min = -720.0
+angle_max = 720.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -100.0
+linear_accel_max = -100.0
+radial_accel_min = 99.99999
+radial_accel_max = 99.99999
+tangential_accel_min = 99.99999
+tangential_accel_max = 200.0
+scale_min = 0.0
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_cdknc")
+color = Color(0.9529412, 0.9529412, 0.9529412, 1)
+
+[sub_resource type="Animation" id="Animation_7nrmo"]
+resource_name = "Idle"
+length = 20.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Title:offset_transform_position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5, 10, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-30, -20), Vector2(0, 0), Vector2(30, -20)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/Title:offset_transform_rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5, 10, 15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.05235988, 0.0, 0.05235987755982989]
+}
+
+[sub_resource type="Animation" id="Animation_clbkb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Title:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/Title:offset_transform_rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ldpc3"]
+_data = {
+&"Idle": SubResource("Animation_7nrmo"),
+&"RESET": SubResource("Animation_clbkb")
+}
 
 [node name="MainMenu" type="Control" unique_id=827121441]
 layout_mode = 3
@@ -25,7 +113,16 @@ grow_vertical = 2
 texture = ExtResource("2_3d1i7")
 stretch_mode = 6
 
-[node name="PanelContainer" type="VSplitContainer" parent="." unique_id=817747945]
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1661865291]
+position = Vector2(289, 156)
+amount = 500
+lifetime = 2.0
+fixed_fps = 60
+trail_enabled = true
+trail_lifetime = 0.09999999999999999
+process_material = SubResource("ParticleProcessMaterial_2c2ss")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=765338184]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,29 +130,35 @@ anchor_bottom = 1.0
 offset_left = 50.0
 offset_top = 50.0
 offset_right = -610.0
-offset_bottom = -286.0
+offset_bottom = -278.0
 grow_horizontal = 2
 grow_vertical = 2
-split_offsets = PackedInt32Array(208)
-split_offset = 208
 
-[node name="Title" type="Label" parent="PanelContainer" unique_id=872338373]
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=872338373]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_fonts/font = ExtResource("3_48ign")
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
+theme_override_fonts/font = ExtResource("3_7nrmo")
 theme_override_font_sizes/font_size = 128
 text = "Sori"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Play" type="Button" parent="PanelContainer" unique_id=1669432939]
+[node name="Play" type="Button" parent="VBoxContainer" unique_id=1669432939]
 custom_maximum_size = Vector2(400, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("3_48ign")
+theme_override_colors/font_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
+theme_override_colors/font_focus_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
+theme_override_colors/font_pressed_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
+theme_override_colors/font_hover_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
+theme_override_colors/font_disabled_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
+theme_override_fonts/font = ExtResource("3_7nrmo")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = ExtResource("4_7nrmo")
+theme_override_styles/pressed = ExtResource("4_7nrmo")
 theme_override_styles/hover = ExtResource("5_7nrmo")
 theme_override_styles/disabled = ExtResource("4_7nrmo")
 text = "Play"
@@ -70,9 +173,38 @@ offset_top = -101.0
 offset_right = 138.0
 offset_bottom = -27.0
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("3_48ign")
+theme_override_colors/font_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
+theme_override_colors/font_focus_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
+theme_override_colors/font_pressed_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
+theme_override_colors/font_hover_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
+theme_override_colors/font_disabled_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
+theme_override_fonts/font = ExtResource("3_7nrmo")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = ExtResource("4_7nrmo")
+theme_override_styles/pressed = ExtResource("4_7nrmo")
 theme_override_styles/hover = ExtResource("5_7nrmo")
 theme_override_styles/disabled = ExtResource("4_7nrmo")
 text = "Quit"
+
+[node name="Label" type="Label" parent="." unique_id=77356113]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -216.0
+offset_top = -26.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+theme_override_fonts/font = ExtResource("3_7nrmo")
+theme_override_font_sizes/font_size = 16
+text = "By NapsterNPT"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1989405727]
+libraries/ = SubResource("AnimationLibrary_ldpc3")
+autoplay = &"Idle"
+
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
