@@ -20,7 +20,7 @@ func load_level(index: int) -> void:
 	if index < 0 or index >= LEVELS.size():
 		return
 	current_level_index = index
-	get_tree().change_scene_to_file(LEVELS[index])
+	get_tree().call_deferred("change_scene_to_file", LEVELS[index])
 
 
 func complete_level(index: int) -> void:
@@ -30,4 +30,4 @@ func complete_level(index: int) -> void:
 			unlocked_level = next
 		load_level(next)
 	else:
-		get_tree().change_scene_to_file("res://scenes/levelSelector.tscn")
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/levelSelector.tscn")

@@ -9,6 +9,32 @@
 [ext_resource type="StyleBox" uid="uid://mm7wo2wid7r3" path="res://assets/buttonStyles/NormalDark.tres" id="6_fpqc8"]
 [ext_resource type="StyleBox" uid="uid://xey12ylkynn7" path="res://assets/buttonStyles/HoverDark.tres" id="7_6ea27"]
 
+[sub_resource type="Curve" id="Curve_6ea27"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.49999997, 0.99999994), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_cdknc"]
+curve = SubResource("Curve_6ea27")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_thv14"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(250, 100, 1)
+angle_min = -720.0
+angle_max = 720.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -100.0
+linear_accel_max = -100.0
+radial_accel_min = 99.99999
+radial_accel_max = 99.99999
+tangential_accel_min = 99.99999
+tangential_accel_max = 200.0
+scale_min = 0.0
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_cdknc")
+color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+
 [node name="LevelSelector" type="Control" unique_id=1887837616]
 layout_mode = 3
 anchors_preset = 15
@@ -27,6 +53,15 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_pao5y")
 stretch_mode = 6
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=647495073]
+position = Vector2(888, 542)
+amount = 500
+lifetime = 2.0
+fixed_fps = 60
+trail_enabled = true
+trail_lifetime = 0.1
+process_material = SubResource("ParticleProcessMaterial_thv14")
 
 [node name="Label" type="Label" parent="." unique_id=414849438]
 layout_mode = 1
@@ -77,7 +112,7 @@ theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = ExtResource("4_bbb1a")
 theme_override_styles/pressed = ExtResource("4_bbb1a")
 theme_override_styles/hover = ExtResource("5_awrm6")
-theme_override_styles/disabled = ExtResource("4_bbb1a")
+theme_override_styles/disabled = ExtResource("6_6ea27")
 text = "1"
 
 [node name="Level 2" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1151203038]
@@ -111,7 +146,7 @@ theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = ExtResource("4_bbb1a")
 theme_override_styles/pressed = ExtResource("4_bbb1a")
 theme_override_styles/hover = ExtResource("5_awrm6")
-theme_override_styles/disabled = ExtResource("4_bbb1a")
+theme_override_styles/disabled = ExtResource("6_6ea27")
 text = "3"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1507945348]
@@ -132,7 +167,7 @@ theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = ExtResource("4_bbb1a")
 theme_override_styles/pressed = ExtResource("4_bbb1a")
 theme_override_styles/hover = ExtResource("5_awrm6")
-theme_override_styles/disabled = ExtResource("4_bbb1a")
+theme_override_styles/disabled = ExtResource("6_6ea27")
 text = "4"
 
 [node name="Level 5" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1912343649]
@@ -149,7 +184,7 @@ theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = ExtResource("4_bbb1a")
 theme_override_styles/pressed = ExtResource("4_bbb1a")
 theme_override_styles/hover = ExtResource("5_awrm6")
-theme_override_styles/disabled = ExtResource("4_bbb1a")
+theme_override_styles/disabled = ExtResource("6_6ea27")
 text = "5"
 
 [node name="Level 6" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=2145122406]
@@ -166,7 +201,7 @@ theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = ExtResource("4_bbb1a")
 theme_override_styles/pressed = ExtResource("4_bbb1a")
 theme_override_styles/hover = ExtResource("5_awrm6")
-theme_override_styles/disabled = ExtResource("4_bbb1a")
+theme_override_styles/disabled = ExtResource("6_6ea27")
 text = "6"
 
 [node name="Back" type="Button" parent="." unique_id=1158571618]

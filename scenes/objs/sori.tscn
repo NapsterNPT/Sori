@@ -148,8 +148,9 @@ script = ExtResource("2_07ho4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1304832828]
 sprite_frames = SubResource("SpriteFrames_t2tge")
-animation = &"death"
+animation = &"4"
 autoplay = "4"
+frame_progress = 0.11517198
 
 [node name="4" type="CollisionShape2D" parent="." unique_id=835553811]
 visible = false
