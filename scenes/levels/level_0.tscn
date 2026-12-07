@@ -62,7 +62,7 @@ theme_override_colors/font_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
 theme_override_fonts/font = ExtResource("6_vhkxn")
 text = "You can use
 \"A\" and \"D\" to move
-Space to jump"
+and press Space to jump."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -95,7 +95,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
 theme_override_fonts/font = ExtResource("6_vhkxn")
 text = "You can use
-Shift to change color and unlock new paths"
+Shift to change color and unlock new paths."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -127,7 +127,7 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
 theme_override_fonts/font = ExtResource("6_vhkxn")
-text = "Oh, maybe retry"
+text = "Oh, maybe try again."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -160,8 +160,8 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
 theme_override_fonts/font = ExtResource("6_vhkxn")
 theme_override_font_sizes/font_size = 8
-text = "Everytime you change color you lose a ring.
-You lose the last one and you die"
+text = "Every time you change color, you lose a ring.
+If you lose the last one, you die."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -194,7 +194,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
 theme_override_fonts/font = ExtResource("6_vhkxn")
 theme_override_font_sizes/font_size = 8
-text = "You might have already seen, but when you cahnge color, and you are inside of the blocks you get shot up, try to use it at your advantage here."
+text = "You may have already noticed that changing color while inside a block launches you upward. Try to use that to your advantage here."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
