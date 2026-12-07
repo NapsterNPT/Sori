@@ -87,7 +87,7 @@ func _update_selection() -> void:
 		_start_level(levelIndex)
 
 func _level_index_for_point(pointIndex: int) -> int:
-	return line.points.size() - 2 - pointIndex
+	return line.points.size() - 1 - pointIndex
 
 func _start_level(levelIndex: int) -> void:
 	GameState.menuPoint = pawn.pathIndex

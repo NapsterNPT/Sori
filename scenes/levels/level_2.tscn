@@ -5,7 +5,6 @@
 [ext_resource type="TileSet" uid="uid://hdoepkag84ai" path="res://scenes/objs/tileSet.tres" id="3_brxtv"]
 [ext_resource type="PackedScene" uid="uid://chdpie0g1l6r2" path="res://scenes/objs/sori.tscn" id="5_3p04p"]
 [ext_resource type="PackedScene" uid="uid://bxk1c7bd5q583" path="res://scenes/objs/goal.tscn" id="6_goal"]
-[ext_resource type="FontFile" uid="uid://ditm2fwj0biim" path="res://assets/Daydream.otf" id="6_ibugp"]
 [ext_resource type="PackedScene" uid="uid://4cvdxh2v3psy" path="res://scenes/menu/pause.tscn" id="7_ibugp"]
 
 [node name="Node" type="Node" unique_id=209637659]
@@ -43,22 +42,5 @@ drag_horizontal_offset = 1.0
 position = Vector2(1344, 393)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1151261085]
-
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=214162898]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -192.0
-offset_top = -26.0
-grow_horizontal = 0
-grow_vertical = 0
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
-theme_override_fonts/font = ExtResource("6_ibugp")
-text = "press Shift to swap"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Pause" parent="CanvasLayer" unique_id=1152472176 instance=ExtResource("7_ibugp")]

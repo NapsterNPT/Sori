@@ -9,7 +9,6 @@ var darkActive: bool = true
 @onready var dark: TileMapLayer = $Dark
 @onready var light: TileMapLayer = $Light
 @onready var player = $CharacterBody2D
-@onready var hintLabel: Label = $CanvasLayer/Label
 
 func _ready() -> void:
 	_set_active(lives)
@@ -37,5 +36,3 @@ func _set_active(darkOn: bool) -> void:
 	dark.enabled = darkOn
 	light.enabled = not darkOn
 	RenderingServer.set_default_clear_color(BG_DARK if darkOn else BG_LIGHT)
-	if hintLabel != null:
-		hintLabel.add_theme_color_override("font_color", BG_LIGHT if darkOn else BG_DARK)
