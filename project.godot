@@ -15,9 +15,15 @@ run/main_scene="res://scenes/mainMenu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="uid://bobhypboju5su"
 
+[audio]
+
+buses/default_bus_layout="uid://cl5n6peoncv3p"
+
 [autoload]
 
 GameState="*res://scripts/game_state.gd"
+Settings="*res://scripts/settings.gd"
+MusicPlayer="*uid://dtwolwyy4j4by"
 
 [display]
 

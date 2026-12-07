@@ -8,10 +8,8 @@ var pathTargetIndex: int = -1
 var pathStart: Vector2 = Vector2.ZERO
 var pathProgress: float = 0.0
 
-
 func _ready() -> void:
 	set_physics_process(false)
-
 
 func setup(line: Line2D) -> void:
 	pathPoints.clear()
@@ -21,14 +19,11 @@ func setup(line: Line2D) -> void:
 	pathTargetIndex = -1
 	pathProgress = 0.0
 
-
 func set_active(active: bool) -> void:
 	set_physics_process(active)
 
-
 func is_moving() -> bool:
 	return pathTargetIndex != -1
-
 
 func reset_to_point(idx: int) -> void:
 	if idx < 0 or idx >= pathPoints.size():
@@ -38,10 +33,8 @@ func reset_to_point(idx: int) -> void:
 	pathProgress = 0.0
 	global_position = pathPoints[idx]
 
-
 func _physics_process(delta: float) -> void:
 	handle_path_move(delta)
-
 
 func handle_path_move(delta: float) -> void:
 	if pathTargetIndex == -1:
@@ -60,7 +53,6 @@ func handle_path_move(delta: float) -> void:
 		pathIndex = pathTargetIndex
 		pathTargetIndex = -1
 
-
 func _step_path(direction: float) -> void:
 	var target := pathIndex - int(direction)
 	if target < 0 or target >= pathPoints.size():
@@ -68,7 +60,6 @@ func _step_path(direction: float) -> void:
 	pathStart = global_position
 	pathProgress = 0.0
 	pathTargetIndex = target
-
 
 func _nearest_index(pos: Vector2) -> int:
 	var best := 0

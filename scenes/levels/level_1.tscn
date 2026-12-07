@@ -6,19 +6,7 @@
 [ext_resource type="Script" uid="uid://jpl63kfc8bbb" path="res://scripts/level.gd" id="4_main"]
 [ext_resource type="PackedScene" uid="uid://bxk1c7bd5q583" path="res://scenes/objs/goal.tscn" id="5_goal"]
 [ext_resource type="FontFile" uid="uid://ditm2fwj0biim" path="res://assets/Daydream.otf" id="6_oc4kc"]
-[ext_resource type="StyleBox" uid="uid://mm7wo2wid7r3" path="res://assets/buttonStyles/NormalDark.tres" id="8_dga24"]
-[ext_resource type="Script" uid="uid://b1eijtnoni6qm" path="res://scripts/menu/pause.gd" id="8_dnkej"]
-[ext_resource type="Texture2D" uid="uid://bsdf4mfxc2cyg" path="res://assets/GUI/pannelBackground.png" id="8_iav0o"]
-[ext_resource type="StyleBox" uid="uid://xey12ylkynn7" path="res://assets/buttonStyles/HoverDark.tres" id="9_qxy0u"]
-[ext_resource type="StyleBox" uid="uid://wbndaig7lehr" path="res://assets/buttonStyles/NormalLight.tres" id="10_excbq"]
-[ext_resource type="StyleBox" uid="uid://cxwqtjgqgso82" path="res://assets/buttonStyles/HoverLight.tres" id="11_iav0o"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_excbq"]
-texture = ExtResource("8_iav0o")
-texture_margin_left = 20.0
-texture_margin_top = 20.0
-texture_margin_right = 20.0
-texture_margin_bottom = 20.0
+[ext_resource type="PackedScene" uid="uid://4cvdxh2v3psy" path="res://scenes/menu/pause.tscn" id="7_oc4kc"]
 
 [node name="Node" type="Node" unique_id=209637659]
 script = ExtResource("4_main")
@@ -73,103 +61,4 @@ text = "press Shift to swap"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Pause" type="Control" parent="CanvasLayer" unique_id=1808820825]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("8_dnkej")
-
-[node name="pausePanel" type="Panel" parent="CanvasLayer/Pause" unique_id=84237364]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -175.0
-offset_right = 200.0
-offset_bottom = 175.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_excbq")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Pause/pausePanel" unique_id=1589315250]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-alignment = 1
-
-[node name="Control2" type="Control" parent="CanvasLayer/Pause/pausePanel/VBoxContainer" unique_id=1694389004]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-
-[node name="Label" type="Label" parent="CanvasLayer/Pause/pausePanel/VBoxContainer" unique_id=382188716]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
-theme_override_fonts/font = ExtResource("6_oc4kc")
-theme_override_font_sizes/font_size = 32
-text = "Pause Menu"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Control" type="Control" parent="CanvasLayer/Pause/pausePanel/VBoxContainer" unique_id=463190178]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Pause/pausePanel/VBoxContainer" unique_id=303396655]
-layout_mode = 2
-alignment = 1
-
-[node name="Resume" type="Button" parent="CanvasLayer/Pause/pausePanel/VBoxContainer/HBoxContainer" unique_id=1000401491]
-process_mode = 3
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
-theme_override_colors/font_focus_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
-theme_override_colors/font_pressed_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
-theme_override_colors/font_hover_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
-theme_override_colors/font_disabled_color = Color(0.9529412, 0.9529412, 0.9529412, 1)
-theme_override_fonts/font = ExtResource("6_oc4kc")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = ExtResource("8_dga24")
-theme_override_styles/pressed = ExtResource("8_dga24")
-theme_override_styles/hover = ExtResource("9_qxy0u")
-theme_override_styles/disabled = ExtResource("8_dga24")
-text = "Resume"
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Pause/pausePanel/VBoxContainer" unique_id=1761550160]
-layout_mode = 2
-alignment = 1
-
-[node name="Quit" type="Button" parent="CanvasLayer/Pause/pausePanel/VBoxContainer/HBoxContainer2" unique_id=271722165]
-process_mode = 3
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
-theme_override_colors/font_focus_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
-theme_override_colors/font_pressed_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
-theme_override_colors/font_hover_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
-theme_override_colors/font_disabled_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
-theme_override_fonts/font = ExtResource("6_oc4kc")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = ExtResource("10_excbq")
-theme_override_styles/pressed = ExtResource("10_excbq")
-theme_override_styles/hover = ExtResource("11_iav0o")
-theme_override_styles/disabled = ExtResource("10_excbq")
-text = "Quit"
-
-[node name="Control3" type="Control" parent="CanvasLayer/Pause/pausePanel/VBoxContainer" unique_id=959780042]
-layout_mode = 2
-size_flags_vertical = 3
-
-[connection signal="pressed" from="CanvasLayer/Pause/pausePanel/VBoxContainer/HBoxContainer/Resume" to="CanvasLayer/Pause" method="_on_resume_pressed"]
-[connection signal="pressed" from="CanvasLayer/Pause/pausePanel/VBoxContainer/HBoxContainer2/Quit" to="CanvasLayer/Pause" method="_on_quit_pressed"]
+[node name="Pause" parent="CanvasLayer" unique_id=1152472176 instance=ExtResource("7_oc4kc")]

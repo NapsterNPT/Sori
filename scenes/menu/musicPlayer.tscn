@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dtwolwyy4j4by"]
+
+[ext_resource type="AudioStream" uid="uid://dmxre1qs3oucw" path="res://assets/audio.ogg" id="1_f0fkd"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=2105223035]
+stream = ExtResource("1_f0fkd")
+autoplay = true
+bus = &"Music"
