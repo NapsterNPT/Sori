@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nruimy0n7uxy"
-path="res://.godot/imported/goalFlagDark.png-6433fb3bb02ad25ffeab7379f5e391e4.ctex"
+uid="uid://cmkwbxmsd2q0i"
+path="res://.godot/imported/levelSelectorTerrain.png-3ad40b52222778783e3237ef618c3c10.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/obj/goalFlagDark.png"
-dest_files=["res://.godot/imported/goalFlagDark.png-6433fb3bb02ad25ffeab7379f5e391e4.ctex"]
+source_file="res://assets/terrain/levelSelectorTerrain.png"
+dest_files=["res://.godot/imported/levelSelectorTerrain.png-3ad40b52222778783e3237ef618c3c10.ctex"]
 
 [params]
 

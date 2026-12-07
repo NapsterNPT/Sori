@@ -1,0 +1,48 @@
+[gd_resource type="TileSet" format=3 uid="uid://dkrlu0i80mc0s"]
+
+[ext_resource type="Texture2D" uid="uid://ck6t6un7y5sdq" path="res://assets/terrain/terrain_dark.png" id="1_achd2"]
+[ext_resource type="Texture2D" uid="uid://bamwjggh74ghf" path="res://assets/terrain/terrain_light.png" id="2_i14g8"]
+[ext_resource type="Texture2D" uid="uid://cmkwbxmsd2q0i" path="res://assets/terrain/levelSelectorTerrain.png" id="3_1kjtc"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tov5d"]
+texture = ExtResource("1_achd2")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_epn8x"]
+texture = ExtResource("2_i14g8")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6b2wv"]
+texture = ExtResource("3_1kjtc")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[resource]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_tov5d")
+sources/2 = SubResource("TileSetAtlasSource_epn8x")
+sources/3 = SubResource("TileSetAtlasSource_6b2wv")

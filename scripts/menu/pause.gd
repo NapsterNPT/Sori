@@ -1,7 +1,5 @@
 extends Control
 
-@onready var pause_panel: Panel = %pausePanel
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -11,12 +9,12 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("quit"):
 		get_tree().paused = true
-		pause_panel.show()
+		%pausePanel.show()
 
 func _on_resume_pressed() -> void:
 	get_tree().paused = false
-	pause_panel.hide()
+	%pausePanel.hide()
 
 func _on_quit_pressed() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/levelSelector.tscn")
+	GameState.go_to_main_menu()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmkwbxmsd2q0i"
-path="res://.godot/imported/levelPint.png-9480a570037cc78e6d589b323d2b88b5.ctex"
+uid="uid://nruimy0n7uxy"
+path="res://.godot/imported/flag.png-75ef1d2762680a22721eea47ccb81844.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/terrain/levelPint.png"
-dest_files=["res://.godot/imported/levelPint.png-9480a570037cc78e6d589b323d2b88b5.ctex"]
+source_file="res://assets/obj/flag.png"
+dest_files=["res://.godot/imported/flag.png-75ef1d2762680a22721eea47ccb81844.ctex"]
 
 [params]
 

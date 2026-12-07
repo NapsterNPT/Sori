@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bxk1c7bd5q583"]
 
-[ext_resource type="Script" uid="uid://yiu61x4qjj3u" path="res://scripts/goal.gd" id="1_goal"]
-[ext_resource type="Texture2D" uid="uid://nruimy0n7uxy" path="res://assets/obj/goalFlagDark.png" id="2_3q77k"]
+[ext_resource type="Script" uid="uid://yiu61x4qjj3u" path="res://scripts/obj/goal.gd" id="1_goal"]
+[ext_resource type="Texture2D" uid="uid://nruimy0n7uxy" path="res://assets/obj/flag.png" id="2_3q77k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
 size = Vector2(58, 78)
