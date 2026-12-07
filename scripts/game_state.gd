@@ -47,7 +47,7 @@ func complete_level(index: int) -> void:
 
 func go_to_main_menu() -> void:
 	menuRevealed = true
-	get_tree().call_deferred("change_scene_to_file", "res://scenes/mainMenu.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://scenes/menu/mainMenu.tscn")
 
 func save_progress() -> void:
 	var config := ConfigFile.new()

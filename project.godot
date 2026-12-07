@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Sori"
-run/main_scene="res://scenes/mainMenu.tscn"
+config/version="1.0.0"
+run/main_scene="res://scenes/menu/mainMenu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="uid://bobhypboju5su"
+boot_splash/bg_color=Color(0.11764706, 0.11764706, 0.11764706, 1)
+boot_splash/use_filter=false
+boot_splash/image="uid://d4erghbm41slp"
+config/icon="uid://3wtc7cl6mxsi"
 
 [audio]
 

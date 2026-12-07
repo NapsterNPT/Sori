@@ -38,8 +38,8 @@ func set_life_visual(lives: int) -> void:
 		$AnimatedSprite2D.play(str(lives))
 	for child in get_children():
 		if child is CollisionShape2D:
-			child.disabled = child.name != str(lives)
-			if not child.disabled:
+			child.set_deferred("disabled", child.name != str(lives))
+			if child.name == str(lives):
 				activeShape = child
 
 func _physics_process(delta: float) -> void:
