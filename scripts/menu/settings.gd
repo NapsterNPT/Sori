@@ -8,9 +8,6 @@ extends Control
 @onready var musicSlider: HSlider = $Panel/MarginContainer/VBox/MusicRow/Slider
 @onready var musicValue: Label = $Panel/MarginContainer/VBox/MusicRow/Value
 
-@onready var sfxSlider: HSlider = $Panel/MarginContainer/VBox/SfxRow/Slider
-@onready var sfxValue: Label = $Panel/MarginContainer/VBox/SfxRow/Value
-
 @onready var resetOverlay: Panel = $Control
 
 func _ready() -> void:
@@ -19,7 +16,6 @@ func _ready() -> void:
 	
 	_init_slider(masterSlider, masterValue, Settings.get_volume("Master"))
 	_init_slider(musicSlider, musicValue, Settings.get_volume("Music"))
-	_init_slider(sfxSlider, sfxValue, Settings.get_volume("SFX"))
 
 func _init_slider(slider: HSlider, value_label: Label, volume: float) -> void:
 	slider.set_value_no_signal(volume * 100.0)
@@ -35,10 +31,6 @@ func _on_master_changed(value: float) -> void:
 func _on_music_changed(value: float) -> void:
 	Settings.set_volume("Music", value / 100.0)
 	musicValue.text = str(int(value)) + " %"
-
-func _on_sfx_changed(value: float) -> void:
-	Settings.set_volume("SFX", value / 100.0)
-	sfxValue.text = str(int(value)) + " %"
 
 func _on_slider_released(_value_changed: bool) -> void:
 	Settings.save()

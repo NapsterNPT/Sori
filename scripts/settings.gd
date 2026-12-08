@@ -1,13 +1,12 @@
 extends Node
 
 const SETTINGS_PATH := "user://settings.cfg"
-const AUDIO_BUSES: Array[String] = ["Music", "SFX"]
+const AUDIO_BUSES: Array[String] = ["Music"]
 
 var fullscreen: bool = false
 var volumes: Dictionary = {
 	"Master": 1.0,
 	"Music": 1.0,
-	"SFX": 1.0,
 }
 
 
